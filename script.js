@@ -80,19 +80,19 @@ articleCards.forEach((card) => {
   const media = card.querySelector(".article-media");
   if (!media) return;
 
-  media.addEventListener("mouseenter", () => card.classList.add("is-active"));
-  media.addEventListener("mouseleave", () => card.classList.remove("is-active"));
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  media.addEventListener(
-    "touchstart",
-    () => {
-      articleCards.forEach((c) => {
-        if (c !== card) c.classList.remove("is-active");
-      });
-      card.classList.toggle("is-active");
-    },
-    { passive: true }
-  );
+  if (canHover) {
+    media.addEventListener("mouseenter", () => card.classList.add("is-active"));
+    media.addEventListener("mouseleave", () => card.classList.remove("is-active"));
+  } else {
+    media.addEventListener("click", (e) => {
+      if (e.target.closest("a, button")) return;
+      const willOpen = !card.classList.contains("is-active");
+      articleCards.forEach((c) => c.classList.remove("is-active"));
+      if (willOpen) card.classList.add("is-active");
+    });
+  }
 });
 
 document.addEventListener("touchstart", (e) => {
@@ -110,14 +110,6 @@ const revealObserver = new IntersectionObserver(
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add("visible");
-        if (entry.target.classList.contains("article-card")) {
-          entry.target.classList.add("is-active");
-          setTimeout(() => {
-            if (!entry.target.matches(":hover")) {
-              entry.target.classList.remove("is-active");
-            }
-          }, 2200);
-        }
         observer.unobserve(entry.target);
       }
     });
