@@ -1,0 +1,165 @@
+if (window.BOUTIQUE_WHATSAPP_URL) {
+  document.querySelectorAll("[data-whatsapp]").forEach((link) => {
+    link.href = window.BOUTIQUE_WHATSAPP_URL;
+  });
+}
+
+const menuToggle = document.querySelector(".menu-toggle");
+const menu = document.querySelector(".menu");
+
+function setMenuOpen(open) {
+  if (!menu || !menuToggle) return;
+  menu.classList.toggle("open", open);
+  menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  menuToggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+  document.body.classList.toggle("nav-open", open);
+}
+
+if (menuToggle && menu) {
+  menuToggle.addEventListener("click", () => {
+    setMenuOpen(!menu.classList.contains("open"));
+  });
+
+  menu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setMenuOpen(false));
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setMenuOpen(false);
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 768) setMenuOpen(false);
+  });
+}
+
+const header = document.querySelector(".header");
+if (header) {
+  const onScroll = () => {
+    header.classList.toggle("header-scrolled", window.scrollY > 40);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+}
+
+const filterButtons = document.querySelectorAll("[data-filter]");
+const articleCards = document.querySelectorAll(".article-card");
+
+function applyFilter(filter) {
+  filterButtons.forEach((b) => {
+    b.classList.toggle("active", b.dataset.filter === filter);
+  });
+  articleCards.forEach((card) => {
+    const match = filter === "all" || card.dataset.category === filter;
+    card.classList.toggle("hidden", !match);
+  });
+}
+
+filterButtons.forEach((btn) => {
+  btn.addEventListener("click", () => applyFilter(btn.dataset.filter));
+});
+
+document.querySelectorAll("[data-filter-trigger]").forEach((link) => {
+  link.addEventListener("click", (e) => {
+    const filter = link.dataset.filterTrigger;
+    if (filter) {
+      applyFilter(filter);
+      const articles = document.getElementById("articles");
+      if (articles) articles.scrollIntoView({ behavior: "smooth" });
+    }
+  });
+});
+
+articleCards.forEach((card) => {
+  const label = card.dataset.name || "article";
+  const waBtn = card.querySelector("[data-whatsapp-product]");
+  if (waBtn && window.boutiqueWhatsAppLink) {
+    waBtn.href = window.boutiqueWhatsAppLink(label);
+  }
+
+  const media = card.querySelector(".article-media");
+  if (!media) return;
+
+  media.addEventListener("mouseenter", () => card.classList.add("is-active"));
+  media.addEventListener("mouseleave", () => card.classList.remove("is-active"));
+
+  media.addEventListener(
+    "touchstart",
+    () => {
+      articleCards.forEach((c) => {
+        if (c !== card) c.classList.remove("is-active");
+      });
+      card.classList.toggle("is-active");
+    },
+    { passive: true }
+  );
+});
+
+document.addEventListener("touchstart", (e) => {
+  if (!e.target.closest(".article-card")) {
+    articleCards.forEach((c) => c.classList.remove("is-active"));
+  }
+});
+
+const revealTargets = document.querySelectorAll(
+  ".reveal, .stat-card, .collection-card, .feature-box, .article-card, .blog-card"
+);
+
+const revealObserver = new IntersectionObserver(
+  (entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        if (entry.target.classList.contains("article-card")) {
+          entry.target.classList.add("is-active");
+          setTimeout(() => {
+            if (!entry.target.matches(":hover")) {
+              entry.target.classList.remove("is-active");
+            }
+          }, 2200);
+        }
+        observer.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+);
+
+revealTargets.forEach((el) => revealObserver.observe(el));
+
+const floatingHint = document.getElementById("floating-hint");
+const floatingHintClose = document.getElementById("floating-hint-close");
+
+function showFloatingHint() {
+  if (!floatingHint) return;
+  floatingHint.hidden = false;
+  floatingHint.classList.remove("is-hidden");
+}
+
+function hideFloatingHint() {
+  if (!floatingHint) return;
+  floatingHint.classList.add("is-hidden");
+  setTimeout(() => {
+    floatingHint.hidden = true;
+  }, 300);
+}
+
+if (floatingHintClose) {
+  floatingHintClose.addEventListener("click", hideFloatingHint);
+}
+
+if (floatingHint) {
+  setTimeout(showFloatingHint, 1200);
+}
+
+const backToTopBtn = document.getElementById("back-to-top");
+if (backToTopBtn) {
+  const toggle = () => {
+    backToTopBtn.classList.toggle("visible", window.scrollY > 400);
+  };
+  window.addEventListener("scroll", toggle, { passive: true });
+  toggle();
+  backToTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}

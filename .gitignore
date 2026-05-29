@@ -1,0 +1,7 @@
+.cursor/
+mcps/
+agent-transcripts/
+terminals/
+.DS_Store
+Thumbs.db
+desktop.ini

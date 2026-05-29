@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function () {
+        var base = document.createElement("base");
+        var path = window.location.pathname.replace(/\\/g, "/");
+        if (window.location.protocol === "file:") {
+          base.href = path.substring(0, path.lastIndexOf("/") + 1) || "./";
+        } else if (window.location.hostname.endsWith("github.io")) {
+          var parts = path.split("/").filter(Boolean);
+          base.href = parts[0] && !parts[0].includes(".") ? "/" + parts[0] + "/" : "/";
+        } else {
+          base.href = "/";
+        }
+        document.head.insertBefore(base, document.head.firstChild);
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#12121f" />
+    <title>BEST SHOES — Boutique d'habillement & chaussures à Lubumbashi</title>
+    <meta
+      name="description"
+      content="BEST SHOES : mode homme, femme et accessoires à Lubumbashi. Commandez sur WhatsApp avec livraison à domicile."
+    />
+    <meta name="keywords" content="BEST SHOES, boutique Lubumbashi, chaussures, mode homme femme, livraison WhatsApp" />
+    <meta name="geo.region" content="CD-HK" />
+    <meta name="geo.placename" content="Lubumbashi" />
+    <link rel="canonical" href="https://king232001.github.io/BEST-SHOES/" />
+    <meta property="og:title" content="BEST SHOES — Boutique mode & chaussures" />
+    <meta property="og:description" content="Habits, chaussures et accessoires. Commandez sur WhatsApp avec livraison à domicile à Lubumbashi." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_CD" />
+    <meta property="og:url" content="https://king232001.github.io/BEST-SHOES/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="assets/logo.png" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/logo.png" />
+    <meta property="og:image" content="https://king232001.github.io/BEST-SHOES/assets/logo.png" />
+    <meta property="og:image:alt" content="Logo BEST SHOES — Fashion boutique homme et femme" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ClothingStore",
+        "name": "BEST SHOES",
+        "description": "Boutique d'habillement et chaussures pour homme et femme à Lubumbashi. Commande et livraison via WhatsApp.",
+        "image": "https://king232001.github.io/BEST-SHOES/assets/logo.png",
+        "url": "https://king232001.github.io/BEST-SHOES/",
+        "telephone": "+243995801080",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Avenue Mode",
+          "addressLocality": "Lubumbashi",
+          "addressRegion": "Haut-Katanga",
+          "addressCountry": "CD"
+        },
+        "areaServed": "Lubumbashi",
+        "priceRange": "$$",
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "09:00",
+          "closes": "20:00"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header-inner">
+        <a class="brand" href="#accueil">
+          <img
+            class="brand-logo"
+            src="assets/logo.png"
+            alt="BEST SHOES — Fashion boutique homme et femme"
+            width="240"
+            height="62"
+            decoding="async"
+          />
+        </a>
+        <button
+          class="menu-toggle"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav>
+          <ul class="menu">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#apropos">À propos</a></li>
+            <li><a href="#collections">Collections</a></li>
+            <li><a href="#articles">Nos articles</a></li>
+            <li><a href="#livraison">Livraison</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li class="menu-cta-mobile">
+              <a
+                class="btn btn-primary"
+                href="#"
+                data-whatsapp
+                target="_blank"
+                rel="noopener noreferrer"
+              >Commander sur WhatsApp</a>
+            </li>
+          </ul>
+        </nav>
+        <a
+          class="btn btn-primary btn-sm header-cta"
+          href="#"
+          data-whatsapp
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Commander
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="accueil">
+        <div class="hero-bg" role="presentation"></div>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content reveal">
+          <p class="hero-tag">Boutique premium</p>
+          <h1>
+            Votre style,<br />
+            <span class="text-accent">notre passion</span>
+          </h1>
+          <p class="hero-lead">
+            Habits, chaussures et accessoires pour homme et femme.
+            Découvrez nos nouveautés et commandez en ligne avec livraison à domicile.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#articles">Voir la collection</a>
+            <a
+              class="btn btn-outline"
+              href="#"
+              data-whatsapp
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp
+            </a>
+          </div>
+        </div>
+        <div class="container hero-stats">
+          <div class="stat-card reveal">
+            <span class="stat-icon">👗</span>
+            <strong>Homme</strong>
+            <span>&amp; femme</span>
+          </div>
+          <div class="stat-card reveal">
+            <span class="stat-icon">👟</span>
+            <strong>Chaussures</strong>
+            <span>&amp; accessoires</span>
+          </div>
+          <div class="stat-card reveal">
+            <span class="stat-icon">⭐</span>
+            <strong>WhatsApp</strong>
+            <span>Commande facile</span>
+          </div>
+          <div class="stat-card reveal">
+            <span class="stat-icon">🚚</span>
+            <strong>Livraison</strong>
+            <span>À domicile en ville</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="about section" id="apropos">
+        <div class="container about-grid">
+          <div class="about-visual reveal">
+            <img
+              src="assets/images/hd/about.jpg"
+              alt="Cliente essayant une tenue dans la boutique"
+              loading="lazy"
+            />
+            <div class="about-badge">
+              <strong>10+</strong>
+              <span>ans d'expérience mode</span>
+            </div>
+          </div>
+          <div class="about-text reveal">
+            <p class="section-label">À propos de BEST SHOES</p>
+            <h2>Une boutique qui habille <span class="text-accent">tous les styles</span></h2>
+            <p>
+              BEST SHOES est votre vitrine mode : vêtements tendance, chaussures de qualité
+              et accessoires soigneusement sélectionnés pour hommes et femmes.
+            </p>
+            <ul class="check-list">
+              <li>Collections homme, femme et accessoires renouvelées</li>
+              <li>Photos HD pour voir chaque detail avant commande</li>
+              <li>Conseils personnalises via WhatsApp</li>
+              <li>Livraison a domicile partout en ville</li>
+            </ul>
+            <a class="btn btn-primary" href="#articles">Explorer nos articles</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="collections section" id="collections">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="section-label center">Nos univers</p>
+            <h2 class="center">Collections pour chaque profil</h2>
+          </div>
+          <div class="collection-grid">
+            <article class="collection-card reveal">
+              <img
+                src="assets/images/hd/collection-homme.jpg"
+                alt="Collection homme"
+                loading="lazy"
+              />
+              <div class="collection-label">
+                <h3>Homme</h3>
+                <a href="#articles" data-filter-trigger="homme">Voir la sélection →</a>
+              </div>
+            </article>
+            <article class="collection-card reveal">
+              <img
+                src="assets/images/hd/collection-femme.jpg"
+                alt="Collection femme"
+                loading="lazy"
+              />
+              <div class="collection-label">
+                <h3>Femme</h3>
+                <a href="#articles" data-filter-trigger="femme">Voir la sélection →</a>
+              </div>
+            </article>
+            <article class="collection-card reveal">
+              <img
+                src="assets/images/hd/collection-accessoires.jpg"
+                alt="Accessoires et montres"
+                loading="lazy"
+              />
+              <div class="collection-label">
+                <h3>Accessoires</h3>
+                <a href="#articles" data-filter-trigger="accessoires">Voir la sélection →</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="features section">
+        <div class="container features-grid">
+          <div class="features-text reveal">
+            <p class="section-label">Pourquoi BEST SHOES</p>
+            <h2>Qualité, style et <span class="text-accent">service rapide</span></h2>
+            <p>
+              Nous mettons en avant des pieces soigneusement choisies pour vous
+              permettre de commander en toute confiance depuis votre telephone.
+            </p>
+          </div>
+          <div class="features-cards">
+            <div class="feature-box reveal">
+              <span class="feature-icon">✓</span>
+              <h3>Qualité premium</h3>
+              <p>Tissus durables et finitions soignées sur chaque article.</p>
+            </div>
+            <div class="feature-box reveal">
+              <span class="feature-icon">✓</span>
+              <h3>Prix transparents</h3>
+              <p>Tarifs affiches clairement sur chaque photo de la galerie.</p>
+            </div>
+            <div class="feature-box reveal">
+              <span class="feature-icon">✓</span>
+              <h3>Livraison WhatsApp</h3>
+              <p>Commandez et recevez chez vous via notre service dédié.</p>
+            </div>
+            <div class="feature-box reveal">
+              <span class="feature-icon">✓</span>
+              <h3>Mix homme / femme</h3>
+              <p>Une seule boutique pour toute la famille et tous les styles.</p>
+            </div>
+          </div>
+        </div>
+        <div class="container features-image reveal">
+          <img
+            src="assets/images/hd/features.jpg"
+            alt="Vitrine mode avec vêtements et chaussures"
+            loading="lazy"
+          />
+        </div>
+      </section>
+
+      <section class="articles section" id="articles">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="section-label center">Catalogue</p>
+            <h2 class="center">Nos articles</h2>
+            <p class="center section-sub">
+              Survolez ou faites défiler pour afficher le prix, les tailles et commander sur WhatsApp.
+            </p>
+          </div>
+          <div class="filter-bar reveal" role="tablist">
+            <button class="filter-btn active" data-filter="all" type="button">Tout</button>
+            <button class="filter-btn" data-filter="homme" type="button">Homme</button>
+            <button class="filter-btn" data-filter="femme" type="button">Femme</button>
+            <button class="filter-btn" data-filter="accessoires" type="button">Accessoires</button>
+            <button class="filter-btn" data-filter="chaussures" type="button">Chaussures</button>
+          </div>
+
+          <div class="articles-grid">
+            <article
+              class="article-card reveal tall"
+              data-category="femme"
+              data-name="Robe élégante satin — Champagne"
+            >
+              <div class="article-media">
+                <img
+                  src="assets/images/hd/article-robe.png"
+                  alt="Robe élégante en satin champagne"
+                  loading="lazy"
+                />
+                <div class="article-overlay">
+                  <span class="article-tag">Femme</span>
+                  <h3>Robe élégante satin</h3>
+                  <p class="article-price">89 000 FC</p>
+                  <p class="article-meta">Tailles : S, M, L, XL · Couleur : Champagne</p>
+                  <a
+                    class="btn btn-primary btn-sm"
+                    href="#"
+                    data-whatsapp-product
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >Commander WhatsApp</a>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="article-card reveal"
+              data-category="homme"
+              data-name="Costume slim fit 3 pieces — Beige"
+            >
+              <div class="article-media">
+                <img
+                  src="assets/images/hd/article-costume.png"
+                  alt="Costume slim fit 3 pieces beige homme"
+                  loading="lazy"
+                />
+                <div class="article-overlay">
+                  <span class="article-tag">Homme</span>
+                  <h3>Costume slim fit</h3>
+                  <p class="article-price">145 000 FC</p>
+                  <p class="article-meta">Tailles : 46, 48, 50, 52 · Beige · 3 pieces</p>
+                  <a class="btn btn-primary btn-sm" href="#" data-whatsapp-product target="_blank" rel="noopener noreferrer">Commander WhatsApp</a>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="article-card reveal wide"
+              data-category="chaussures"
+              data-name="Baskets urbaines blanches"
+            >
+              <div class="article-media">
+                <img
+                  src="assets/images/hd/article-baskets.jpg"
+                  alt="Baskets blanches"
+                  loading="lazy"
+                />
+                <div class="article-overlay">
+                  <span class="article-tag">Chaussures</span>
+                  <h3>Baskets urbaines</h3>
+                  <p class="article-price">65 000 FC</p>
+                  <p class="article-meta">Pointures : 39 à 45 · Blanc / Noir</p>
+                  <a class="btn btn-primary btn-sm" href="#" data-whatsapp-product target="_blank" rel="noopener noreferrer">Commander WhatsApp</a>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="article-card reveal"
+              data-category="accessoires"
+              data-name="Casquettes tendance — Assortiment"
+            >
+              <div class="article-media">
+                <img
+                  src="assets/images/hd/article-casquettes.png"
+                  alt="Casquettes baseball plusieurs coloris"
+                  loading="lazy"
+                />
+                <div class="article-overlay">
+                  <span class="article-tag">Accessoires</span>
+                  <h3>Casquettes tendance</h3>
+                  <p class="article-price">22 000 FC</p>
+                  <p class="article-meta">Taille reglable · Plusieurs coloris</p>
+                  <a class="btn btn-primary btn-sm" href="#" data-whatsapp-product target="_blank" rel="noopener noreferrer">Commander WhatsApp</a>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="article-card reveal"
+              data-category="homme"
+              data-name="Chemise lin premium — Blanc"
+            >
+              <div class="article-media">
+                <img
+                  src="assets/images/hd/article-chemise.jpg"
+                  alt="Chemise homme"
+                  loading="lazy"
+                />
+                <div class="article-overlay">
+                  <span class="article-tag">Homme</span>
+                  <h3>Chemise lin premium</h3>
+                  <p class="article-price">38 000 FC</p>
+                  <p class="article-meta">Tailles : M, L, XL, XXL · Blanc</p>
+                  <a class="btn btn-primary btn-sm" href="#" data-whatsapp-product target="_blank" rel="noopener noreferrer">Commander WhatsApp</a>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="article-card reveal tall"
+              data-category="chaussures"
+              data-name="Escarpins cuir — Rouge"
+            >
+              <div class="article-media">
+                <img
+                  src="assets/images/hd/article-escarpins.jpg"
+                  alt="Escarpins femme"
+                  loading="lazy"
+                />
+                <div class="article-overlay">
+                  <span class="article-tag">Chaussures</span>
+                  <h3>Escarpins cuir</h3>
+                  <p class="article-price">55 000 FC</p>
+                  <p class="article-meta">Pointures : 36 à 41 · Rouge</p>
+                  <a class="btn btn-primary btn-sm" href="#" data-whatsapp-product target="_blank" rel="noopener noreferrer">Commander WhatsApp</a>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="article-card reveal"
+              data-category="accessoires"
+              data-name="Montre classique — Or rose"
+            >
+              <div class="article-media">
+                <img
+                  src="assets/images/hd/article-montre.jpg"
+                  alt="Montre accessoire"
+                  loading="lazy"
+                />
+                <div class="article-overlay">
+                  <span class="article-tag">Accessoires</span>
+                  <h3>Montre classique</h3>
+                  <p class="article-price">42 000 FC</p>
+                  <p class="article-meta">Bracelet cuir · Or rose</p>
+                  <a class="btn btn-primary btn-sm" href="#" data-whatsapp-product target="_blank" rel="noopener noreferrer">Commander WhatsApp</a>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="article-card reveal wide"
+              data-category="homme"
+              data-name="Veste streetwear — Kaki"
+            >
+              <div class="article-media">
+                <img
+                  src="assets/images/hd/article-veste.jpg"
+                  alt="Veste homme streetwear"
+                  loading="lazy"
+                />
+                <div class="article-overlay">
+                  <span class="article-tag">Homme</span>
+                  <h3>Veste streetwear</h3>
+                  <p class="article-price">95 000 FC</p>
+                  <p class="article-meta">Tailles : M, L, XL · Kaki</p>
+                  <a class="btn btn-primary btn-sm" href="#" data-whatsapp-product target="_blank" rel="noopener noreferrer">Commander WhatsApp</a>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="article-card reveal"
+              data-category="accessoires"
+              data-name="Sac à main cuir — Camel"
+            >
+              <div class="article-media">
+                <img
+                  src="assets/images/hd/article-sac.jpg"
+                  alt="Sac à main"
+                  loading="lazy"
+                />
+                <div class="article-overlay">
+                  <span class="article-tag">Accessoires</span>
+                  <h3>Sac à main cuir</h3>
+                  <p class="article-price">78 000 FC</p>
+                  <p class="article-meta">Cuir veritable · Camel</p>
+                  <a class="btn btn-primary btn-sm" href="#" data-whatsapp-product target="_blank" rel="noopener noreferrer">Commander WhatsApp</a>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="article-card reveal"
+              data-category="femme"
+              data-name="Blazer structure — Blanc casse"
+            >
+              <div class="article-media">
+                <img
+                  src="assets/images/hd/article-blazer.jpg"
+                  alt="Blazer femme"
+                  loading="lazy"
+                />
+                <div class="article-overlay">
+                  <span class="article-tag">Femme</span>
+                  <h3>Blazer structure</h3>
+                  <p class="article-price">68 000 FC</p>
+                  <p class="article-meta">Tailles : S, M, L · Blanc casse</p>
+                  <a class="btn btn-primary btn-sm" href="#" data-whatsapp-product target="_blank" rel="noopener noreferrer">Commander WhatsApp</a>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="article-card reveal"
+              data-category="chaussures"
+              data-name="Mocassins homme — Marron"
+            >
+              <div class="article-media">
+                <img
+                  src="assets/images/hd/article-mocassins.jpg"
+                  alt="Mocassins homme"
+                  loading="lazy"
+                />
+                <div class="article-overlay">
+                  <span class="article-tag">Chaussures</span>
+                  <h3>Mocassins homme</h3>
+                  <p class="article-price">58 000 FC</p>
+                  <p class="article-meta">Pointures : 40 à 46 · Marron</p>
+                  <a class="btn btn-primary btn-sm" href="#" data-whatsapp-product target="_blank" rel="noopener noreferrer">Commander WhatsApp</a>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="article-card reveal"
+              data-category="accessoires"
+              data-name="Lunettes de soleil — Noir"
+            >
+              <div class="article-media">
+                <img
+                  src="assets/images/hd/article-lunettes.jpg"
+                  alt="Lunettes de soleil"
+                  loading="lazy"
+                />
+                <div class="article-overlay">
+                  <span class="article-tag">Accessoires</span>
+                  <h3>Lunettes de soleil</h3>
+                  <p class="article-price">25 000 FC</p>
+                  <p class="article-meta">UV400 · Monture noire</p>
+                  <a class="btn btn-primary btn-sm" href="#" data-whatsapp-product target="_blank" rel="noopener noreferrer">Commander WhatsApp</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="delivery section" id="livraison">
+        <div class="delivery-bg" role="presentation"></div>
+        <div class="container delivery-content reveal">
+          <p class="section-label">Livraison à domicile</p>
+          <h2>Commandez sur WhatsApp,<br /><span class="text-accent">recevez chez vous</span></h2>
+          <p>
+            Choisissez vos articles, envoyez-nous un message sur WhatsApp avec
+            votre adresse et votre taille. Nous confirmons la disponibilité et
+            organisons la livraison rapidement.
+          </p>
+          <ol class="delivery-steps">
+            <li><span>1</span> Parcourez nos articles et notez vos favoris</li>
+            <li><span>2</span> Cliquez sur « Commander WhatsApp » sur l'article</li>
+            <li><span>3</span> Confirmez adresse et paiement par message</li>
+            <li><span>4</span> Recevez votre colis à domicile</li>
+          </ol>
+          <a
+            class="btn btn-primary btn-lg"
+            href="#"
+            data-whatsapp
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img src="assets/images/whatsapp-icon.svg" alt="" width="22" height="22" />
+            Commander avec livraison
+          </a>
+          <p class="delivery-note">
+            Le lien ouvre directement l'application WhatsApp sur votre telephone.
+          </p>
+        </div>
+      </section>
+
+      <section class="blog section">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="section-label center">Tendances</p>
+            <h2 class="center">Tendances & conseils style</h2>
+          </div>
+          <div class="blog-grid">
+            <article class="blog-card reveal">
+              <img
+                src="assets/images/hd/blog-printemps.jpg"
+                alt="Tendances printemps"
+                loading="lazy"
+              />
+              <div class="blog-body">
+                <time>28 Mai 2026</time>
+                <h3>Les must-have du printemps</h3>
+                <a href="#articles">Voir le catalogue →</a>
+              </div>
+            </article>
+            <article class="blog-card reveal">
+              <img
+                src="assets/images/hd/blog-chaussures.jpg"
+                alt="Guide chaussures"
+                loading="lazy"
+              />
+              <div class="blog-body">
+                <time>20 Mai 2026</time>
+                <h3>Comment choisir ses baskets</h3>
+                <a href="#articles">Voir le catalogue →</a>
+              </div>
+            </article>
+            <article class="blog-card reveal">
+              <img
+                src="assets/images/hd/blog-accessoires.jpg"
+                alt="Accessoires mode"
+                loading="lazy"
+              />
+              <div class="blog-body">
+                <time>12 Mai 2026</time>
+                <h3>Accessoires qui font la difference</h3>
+                <a href="#articles">Voir le catalogue →</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact section" id="contact">
+        <div class="container contact-grid">
+          <div class="reveal">
+            <p class="section-label">Contact</p>
+            <h2>Visitez notre boutique ou ecrivez-nous</h2>
+            <ul class="contact-list">
+              <li><strong>Adresse :</strong> Avenue Mode, Lubumbashi, RDC</li>
+              <li><strong>Horaires :</strong> Lun – Sam, 9h – 20h</li>
+              <li>
+                <strong>WhatsApp :</strong>
+                <a href="https://wa.me/243995801080" target="_blank" rel="noopener noreferrer">+243 995 801 080</a>
+              </li>
+            </ul>
+            <p class="contact-note">
+              Retrouvez-nous sur
+              <a href="https://www.google.com/maps/search/Avenue+Mode+Lubumbashi" target="_blank" rel="noopener noreferrer">Google Maps</a>.
+            </p>
+            <a
+              class="btn btn-primary"
+              href="#"
+              data-whatsapp
+              target="_blank"
+              rel="noopener noreferrer"
+            >Discuter sur WhatsApp</a>
+          </div>
+          <div class="contact-map reveal">
+            <img
+              src="assets/images/hd/contact.jpg"
+              alt="Interieur boutique de mode"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#accueil">
+            <img
+              class="brand-logo brand-logo--footer"
+              src="assets/logo.png"
+              alt="BEST SHOES"
+              width="280"
+              height="84"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <p>
+            Boutique d'habillement et chaussures. Mode homme, femme et accessoires
+            avec livraison à domicile via WhatsApp.
+          </p>
+        </div>
+        <div>
+          <h4>Liens rapides</h4>
+          <ul>
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#collections">Collections</a></li>
+            <li><a href="#articles">Nos articles</a></li>
+            <li><a href="#livraison">Livraison</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="#articles">Homme</a></li>
+            <li><a href="#articles">Femme</a></li>
+            <li><a href="#articles">Chaussures</a></li>
+            <li><a href="#articles">Accessoires</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Commander</h4>
+          <ul class="footer-contact-links">
+            <li>
+              <a href="https://wa.me/243995801080" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </li>
+            <li>
+              <a href="https://www.google.com/maps/search/Avenue+Mode+Lubumbashi" target="_blank" rel="noopener noreferrer">Itinéraire</a>
+            </li>
+          </ul>
+          <a
+            class="btn btn-primary btn-sm"
+            href="#"
+            data-whatsapp
+            target="_blank"
+            rel="noopener noreferrer"
+          >Commander avec livraison</a>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>© 2026 BEST SHOES. Tous droits réservés.</p>
+      </div>
+    </footer>
+
+    <aside
+      class="floating-hint"
+      id="floating-hint"
+      role="status"
+      aria-live="polite"
+      hidden
+    >
+      <button
+        type="button"
+        class="floating-hint-close"
+        id="floating-hint-close"
+        aria-label="Fermer le message"
+      >
+        ×
+      </button>
+      <p class="floating-hint-title">Commandez ce que vous voulez</p>
+      <p class="floating-hint-text">
+        Vous pouvez nous demander <strong>directement l'article qui vous intéresse</strong>,
+        meme s'il n'apparait pas sur le site. Envoyez-nous une photo ou une description sur WhatsApp.
+      </p>
+      <a
+        class="floating-hint-link"
+        href="#"
+        data-whatsapp
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Demander mon article
+      </a>
+    </aside>
+
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="Remonter en haut">↑</button>
+
+    <a
+      class="whatsapp-float"
+      href="#"
+      data-whatsapp
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Commander sur WhatsApp"
+    >
+      <img src="assets/images/whatsapp-icon.svg" alt="" width="28" height="28" />
+    </a>
+
+    <script src="js/whatsapp-config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
