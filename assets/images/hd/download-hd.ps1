@@ -12,6 +12,14 @@ $images = @(
   @{ Name = "collection-homme.jpg"; Id = 1183266; W = 1400 },
   @{ Name = "collection-femme.jpg"; Id = 1536619; W = 1400 },
   @{ Name = "collection-accessoires.jpg"; Id = 2783873; W = 1400 },
+  @{ Name = "collection-iphone.jpg"; Url = "https://unsplash.com/photos/bkbYZrM-lSU/download?force=true&w=1400" },
+  @{ Name = "article-iphone-17-pro.jpg"; Url = "https://unsplash.com/photos/bkbYZrM-lSU/download?force=true&w=1920" },
+  @{ Name = "article-iphone-15.jpg"; Id = 1471107; W = 1400 },
+  @{ Name = "article-iphone-14.jpg"; Url = "https://unsplash.com/photos/M50ff-rGhJE/download?force=true&w=1920" },
+  @{ Name = "article-iphone-13.jpg"; Url = "https://unsplash.com/photos/ToO827r1jRY/download?force=true&w=1920" },
+  @{ Name = "article-jordan-1.png"; Local = "user" },
+  @{ Name = "article-jordan-11.png"; Local = "user" },
+  @{ Name = "article-iphone-16.jpg"; Url = "https://unsplash.com/photos/bIcREUbEzX0/download?force=true&w=1920" },
   @{ Name = "features.jpg"; Id = 6311392; W = 1600 },
   @{ Name = "article-robe.jpg"; Id = 9855750; W = 1400 },
   @{ Name = "article-costume.jpg"; Id = 1656684; W = 1400 },
@@ -33,8 +41,9 @@ $images = @(
 )
 
 foreach ($item in $images) {
+  if ($item.Local) { continue }
   $target = Join-Path $outDir $item.Name
-  $url = Get-PexelsUrl $item.Id $item.W
+  $url = if ($item.Url) { $item.Url } else { Get-PexelsUrl $item.Id $item.W }
   try {
     curl.exe -L -A $ua -s -o $target $url
     $size = (Get-Item $target -ErrorAction Stop).Length

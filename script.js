@@ -53,6 +53,10 @@ function applyFilter(filter) {
     const match = filter === "all" || card.dataset.category === filter;
     card.classList.toggle("hidden", !match);
   });
+  const iphoneNote = document.getElementById("iphone-note");
+  if (iphoneNote) {
+    iphoneNote.hidden = filter !== "iphone";
+  }
 }
 
 filterButtons.forEach((btn) => {
