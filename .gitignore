@@ -2,6 +2,8 @@
 mcps/
 agent-transcripts/
 terminals/
+assets/c__Users*
+**/c__Users*
 .DS_Store
 Thumbs.db
 desktop.ini
